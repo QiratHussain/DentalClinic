@@ -150,6 +150,35 @@ main {
   color: #666;
 }
 
+/* Book Appointment button: in the white space beside the lower half of the circle,
+   in front of the name, but close to the image */
+.profile-action {
+  position: absolute;
+  top: calc(var(--banner-h) + var(--circle) / 4);   /* middle of the circle's lower half */
+  right: calc(var(--gutter) + (100% - 2 * var(--gutter)) * 0.25 + var(--circle) / 2 + 1.5rem);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+/* ---------- Service info section (below the profile hero) ---------- */
+.service-info {
+  max-width: 800px;
+  padding: 1.5rem 0 2rem;
+}
+
+.service-info h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: #111;
+  margin-bottom: .75rem;
+}
+
+.service-info p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #444;
+}
+
 /* Mobile: smaller gutter, circle centered, text centered below it */
 @media (max-width: 600px) {
   body {
@@ -172,5 +201,17 @@ main {
     grid-column: 1;
     text-align: center;
     padding-top: calc(var(--circle) / 2);
+  }
+
+  /* button drops under the centered text */
+  .profile-action {
+    position: static;
+    transform: none;
+    display: table;
+    margin: .5rem auto 1rem;
+  }
+
+  .service-info {
+    text-align: center;
   }
 }
