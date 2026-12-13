@@ -85,22 +85,11 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh; /* Makes body at least as tall as the screen */
-    padding-left: 50px;
-    padding-right: 50px;
+    padding-left: 80px;
+    padding-right: 80px;
     padding-bottom: 20px;
     padding-top: 20px;
   }
 main {
     flex: 1; /* Expands to fill all remaining empty space */
   }
-
-/* Footer Form Alignment */
-.footer {
-    display: flex;
-    justify-content: space-between; /* Pushes left items left, and right items right */
-    align-items: center;            /* Vertically centers them */
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;         /* Prevents padding from causing horizontal scroll */
-  }
-  
