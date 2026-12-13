@@ -1,1 +1,21 @@
 {% extends "base.html" %}
+{% block content %}
+<section class="profile-hero">
+  <img class="profile-banner"
+       src="{{ url_for('static', filename='assets/images/orthodontics.jpg') }}"
+       alt="Banner image">
+
+  <div class="profile-circle">
+    <img src="{{ url_for('static', filename='assets/images/dr_alia.jpg') }}"
+         alt="Profile image">
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-text">
+      <h1>Dr Alia</h1>
+      <h2>BDS, MDS</h2>
+      <h3>Orthodontics</h3>
+    </div>
+  </div>
+</section>
+{% endblock %}
