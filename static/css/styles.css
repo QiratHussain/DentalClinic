@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,13 +13,12 @@
   
   .hero {
     display: flex;
-    align-items: center;        /* Vertically centers content */
+    align-items: center;
     justify-content: space-between;
-    min-height: 80vh;           /* Takes up 80% of the viewport height */
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
-    gap: 3rem;                  /* Space between text and image */
+    padding: 1rem 2rem;   /* was 2rem all around */
+    gap: 3rem;
   }
   
   /* Left Half: Title & Subtitle */
@@ -33,23 +33,14 @@
     color: #111;
   }
   
-  .hero-content p {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 2rem;
+  .hero-image img {
+    display: block;
+    width: 100%;
+    height: 320px;          /* adjust: smaller = shorter hero */
+    object-fit: cover;      /* crops the image instead of squashing it */
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
-  
-  .hero-btn {
-    display: inline-block;
-    padding: 0.8rem 1.8rem;
-    background-color: #2563eb;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
-  }
-  
   .hero-btn:hover {
     background-color: #1d4ed8;
   }
@@ -93,3 +84,12 @@ body {
 main {
     flex: 1; /* Expands to fill all remaining empty space */
   }
+
+/* services */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+}
