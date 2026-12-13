@@ -21,11 +21,15 @@ def orthodontics():
 def whitening():
     return render_template("whitening.html")
 
+@app.route("/booking")
+def booking():
+    return render_template("booking.html")
+
 # ----------------------------------------------------------------------------------------------
 if __name__=="__main__":
     app.run(debug=True)
 
-# TODO: 2. services sections on homepage
+
 # TODO: 3. service pages with doctor's info and service info
 # TODO: 4. book appointment button on service page 
 # TODO: 5. book button checks google calendar for available hours
