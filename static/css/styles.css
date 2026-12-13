@@ -1,3 +1,85 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+  }
+  
+  .hero {
+    display: flex;
+    align-items: center;        /* Vertically centers content */
+    justify-content: space-between;
+    min-height: 80vh;           /* Takes up 80% of the viewport height */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    gap: 3rem;                  /* Space between text and image */
+  }
+  
+  /* Left Half: Title & Subtitle */
+  .hero-content {
+    flex: 1;                    /* Takes up 50% width */
+  }
+  
+  .hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #111;
+  }
+  
+  .hero-content p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+  
+  .hero-btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background-color: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+  
+  .hero-btn:hover {
+    background-color: #1d4ed8;
+  }
+  
+  /* Right Half: Image */
+  .hero-image {
+    flex: 1;                    /* Takes up 50% width */
+  }
+  
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;          /* Prevents distortion if height is fixed */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Responsive Design for Mobile & Tablets */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;   /* Stacks text above image on small screens */
+      text-align: center;
+      padding-top: 4rem;
+    }
+  
+    .hero-content h1 {
+      font-size: 2.2rem;
+    }
+  }
+  
 body {
     margin: 0;
     display: flex;
@@ -11,3 +93,14 @@ body {
 main {
     flex: 1; /* Expands to fill all remaining empty space */
   }
+
+/* Footer Form Alignment */
+.footer {
+    display: flex;
+    justify-content: space-between; /* Pushes left items left, and right items right */
+    align-items: center;            /* Vertically centers them */
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;         /* Prevents padding from causing horizontal scroll */
+  }
+  
