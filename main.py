@@ -1,15 +1,30 @@
 from flask import Flask, render_template, redirect, url_for
 
+
+# -------------------------------- CONFIG --------------------------------
 app= Flask(__name__)
 
+# -------------------------------- ROUTES --------------------------------
 @app.route("/")
 def home():
     return render_template("index.html")
 
+@app.route("/extraction")
+def extraction():
+    return render_template("extraction.html")
+
+@app.route("/orthodontics")
+def orthodontics():
+    return render_template("orthodontics.html")
+
+@app.route("/whitening")
+def whitening():
+    return render_template("whitening.html")
+
+# ----------------------------------------------------------------------------------------------
 if __name__=="__main__":
     app.run(debug=True)
 
-# TODO: 1. homepage with header: FAQ, About, Contact sections 
 # TODO: 2. services sections on homepage
 # TODO: 3. service pages with doctor's info and service info
 # TODO: 4. book appointment button on service page 
