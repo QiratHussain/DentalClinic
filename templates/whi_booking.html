@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width: 500px;">
+  <h2>Teeth Whitening Treatment</h2>
+    <h3>Book an appointment for extraction. </h3>
+    <form action="/submit" method="POST">
+      
+      <!-- Standard Text Input -->
+      <div class="mb-3">
+        <label for="userName" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="userName" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+
+      <!-- Dropdown List (Select Menu) -->
+      <div class="mb-3">
+        <label for="deySelect" class="form-label">Preffered Day</label>
+        <select class="form-select" id="daySelect" name="day" aria-label="Select day" required>
+          <option value="" selected disabled>Choose a day...</option>
+          <option value="monday">Monday</option>
+          <option value="tuesday">Tuesday</option>
+          <option value="wednesday">Wednesday</option>
+          <option value="thursday">Thursday</option>
+          <option value="friday">Friday</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="timeSelect" class="form-label">Preffered Time</label>
+        <select class="form-select" id="timeSelect" name="time" aria-label="Select time" required>
+          <option value="" selected disabled>Choose preffered time...</option>
+          <option value="9">09:00 AM</option>
+          <option value="10">10:00 AM</option>
+          <option value="11">11:00 AM</option>
+          <option value="12">12:00 AM</option>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary">Submit</button>
+      
+    </form>
+  </div>
+{% endblock %}

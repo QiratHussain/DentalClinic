@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, render_template, redirect, url_for, request
 
 
 # -------------------------------- CONFIG --------------------------------
@@ -21,9 +21,26 @@ def orthodontics():
 def whitening():
     return render_template("whitening.html")
 
-@app.route("/booking")
-def booking():
-    return render_template("booking.html")
+@app.route("/ext_booking")
+def ext_booking():
+    return render_template("ext_booking.html")
+
+@app.route("/ortho_booking")
+def ortho_booking():
+    return render_template("ext_booking.html")
+
+@app.route("/whi_booking")
+def whi_booking():
+    return render_template("ext_booking.html")
+
+@app.route("/submit", methods=["POST"])
+def submit():
+    name = request.form["name"]
+    email = request.form["email"]
+    day = request.form["day"]
+    time = request.form["time"]
+    # save/process here
+    return redirect(url_for("home"))
 
 # ----------------------------------------------------------------------------------------------
 if __name__=="__main__":
