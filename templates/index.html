@@ -65,11 +65,71 @@
     </div>
   </section>
 
-  
+  <!-- ===== Find Us & Contact =====
+       The clinic details below are DUMMY placeholders.
+       Change them here once and the map, the "Get Directions" button and the
+       contact details all update. -->
+  {% set clinic = {
+    "address": "Liberty Market, Gulberg III, Lahore, Pakistan",
+    "phone": "+92 42 3555 0123",
+    "phone_link": "+924235550123",
+    "email": "info@dentalclinic.example",
+    "hours": "Monday to Friday, 9:00 AM to 1:00 PM"
+  } %}
+
+  <section class="py-5" id="contact">
+    <div class="container">
+      <!-- Section Heading -->
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Visit Us</h2>
+        <p class="text-muted">Find the clinic and get in touch</p>
+      </div>
+
+      <div class="row g-4 align-items-center">
+
+        <!-- Contact details -->
+        <div class="col-lg-5">
+          <ul class="list-unstyled mb-4">
+            <li class="mb-3">
+              <div class="text-muted small fw-semibold text-uppercase">Address</div>
+              <div>{{ clinic.address }}</div>
+            </li>
+            <li class="mb-3">
+              <div class="text-muted small fw-semibold text-uppercase">Phone</div>
+              <a href="tel:{{ clinic.phone_link }}" class="text-decoration-none">{{ clinic.phone }}</a>
+            </li>
+            <li class="mb-3">
+              <div class="text-muted small fw-semibold text-uppercase">Email</div>
+              <a href="mailto:{{ clinic.email }}" class="text-decoration-none">{{ clinic.email }}</a>
+            </li>
+            <li>
+              <div class="text-muted small fw-semibold text-uppercase">Opening Hours</div>
+              <div>{{ clinic.hours }}</div>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="tel:{{ clinic.phone_link }}" class="btn btn-primary">Call Us</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ clinic.address|urlencode }}"
+               class="btn btn-outline-primary" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+
+        <!-- Google Map (no API key needed for this embed) -->
+        <div class="col-lg-7">
+          <div class="ratio ratio-4x3 rounded-3 shadow-sm overflow-hidden">
+            <iframe
+              src="https://maps.google.com/maps?q={{ clinic.address|urlencode }}&amp;output=embed"
+              title="Map showing the clinic location"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              style="border: 0;"></iframe>
+          </div>
+        </div>
 
       </div>
     </div>
   </section>
 
-  
 {% endblock %}
