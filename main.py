@@ -2,7 +2,7 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 
-from flask import Flask, render_template, redirect, url_for, request, abort
+from flask import Flask, render_template, redirect, url_for, request, abort, jsonify
 
 
 # -------------------------------- CONFIG --------------------------------
@@ -24,7 +24,15 @@ SERVICE_TABLES = {
 # Values the booking forms are allowed to send
 VALID_SERVICES = set(SERVICE_TABLES)
 VALID_DAYS = {"monday", "tuesday", "wednesday", "thursday", "friday"}
-VALID_TIMES = {"9", "10", "11", "12"}
+
+# Bookable time slots, in order, with the label shown to the patient
+TIME_LABELS = {
+    "9": "09:00 AM",
+    "10": "10:00 AM",
+    "11": "11:00 AM",
+    "12": "12:00 PM",
+}
+VALID_TIMES = set(TIME_LABELS)
 
 
 # -------------------------------- DATABASE --------------------------------
@@ -53,6 +61,13 @@ def init_db():
 
 
 init_db()
+
+
+def get_taken_times(conn, service, day):
+    """Return the set of time slots already booked for this service on this day."""
+    table = SERVICE_TABLES[service]  # service must already be validated
+    rows = conn.execute(f"SELECT time FROM {table} WHERE day = ?", (day,)).fetchall()
+    return {row["time"] for row in rows}
 
 
 # -------------------------------- ROUTES --------------------------------
@@ -84,6 +99,23 @@ def ortho_booking():
 def whi_booking():
     return render_template("whi_booking.html")
 
+@app.route("/available_times/<service>/<day>")
+def available_times(service, day):
+    """Free time slots for a service on a day, as JSON. The booking forms call this."""
+    if service not in VALID_SERVICES or day not in VALID_DAYS:
+        abort(404)
+
+    with get_db() as conn:
+        taken = get_taken_times(conn, service, day)
+
+    return jsonify(
+        [
+            {"value": value, "label": label}
+            for value, label in TIME_LABELS.items()
+            if value not in taken
+        ]
+    )
+
 @app.route("/submit", methods=["POST"])
 def submit():
     name = request.form.get("name", "").strip()
@@ -102,6 +134,14 @@ def submit():
     table = SERVICE_TABLES[service]
 
     with get_db() as conn:
+        # Lock the database so two people can't grab the same slot at the same moment
+        conn.execute("BEGIN IMMEDIATE")
+
+        # The form only offers free times, but the slot may have been taken since the
+        # page loaded (or someone may have sent the request by hand), so check again
+        if time in get_taken_times(conn, service, day):
+            abort(409, "Sorry, that time was just booked. Please pick another time.")
+
         conn.execute(
             f"INSERT INTO {table} (name, email, day, time, created_at) "
             "VALUES (?, ?, ?, ?, ?)",

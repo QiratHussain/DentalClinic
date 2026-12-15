@@ -32,12 +32,8 @@
       </div>
       <div class="mb-3">
         <label for="timeSelect" class="form-label">Preffered Time</label>
-        <select class="form-select" id="timeSelect" name="time" aria-label="Select time" required>
-          <option value="" selected disabled>Choose preffered time...</option>
-          <option value="9">09:00 AM</option>
-          <option value="10">10:00 AM</option>
-          <option value="11">11:00 AM</option>
-          <option value="12">12:00 PM</option>
+        <select class="form-select" id="timeSelect" name="time" aria-label="Select time" required disabled>
+          <option value="" selected disabled>Choose a day first...</option>
         </select>
       </div>
 
@@ -46,4 +42,5 @@
       
     </form>
   </div>
+  <script src="{{ url_for('static', filename='js/booking.js') }}"></script>
 {% endblock %}
