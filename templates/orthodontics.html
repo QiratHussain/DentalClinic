@@ -1,46 +1,35 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="container" style="max-width: 500px;">
-  <h2>Orthodontics Treatment</h2>
-    <h3>Book an appointment for orthodontics.</h3>
-    <form action="/submit" method="POST">
-      <input type="hidden" name="service" value="orthodontics">
-      
-      <!-- Standard Text Input -->
-      <div class="mb-3">
-        <label for="userName" class="form-label">Full Name</label>
-        <input type="text" class="form-control" id="userName" name="name" placeholder="Enter your name" required>
-      </div>
+<section class="profile-hero">
+  <img class="profile-banner"
+       src="{{ url_for('static', filename='assets/images/orthodontics.jpg') }}"
+       alt="Banner image">
 
-      <div class="mb-3">
-        <label for="email" class="form-label">Email Address</label>
-        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
-      </div>
-
-
-      <!-- Dropdown List (Select Menu) -->
-      <div class="mb-3">
-        <label for="deySelect" class="form-label">Preffered Day</label>
-        <select class="form-select" id="daySelect" name="day" aria-label="Select day" required>
-          <option value="" selected disabled>Choose a day...</option>
-          <option value="monday">Monday</option>
-          <option value="tuesday">Tuesday</option>
-          <option value="wednesday">Wednesday</option>
-          <option value="thursday">Thursday</option>
-          <option value="friday">Friday</option>
-        </select>
-      </div>
-      <div class="mb-3">
-        <label for="timeSelect" class="form-label">Preffered Time</label>
-        <select class="form-select" id="timeSelect" name="time" aria-label="Select time" required disabled>
-          <option value="" selected disabled>Choose a day first...</option>
-        </select>
-      </div>
-
-      <!-- Submit Button -->
-      <button type="submit" class="btn btn-primary">Submit</button>
-      
-    </form>
+  <div class="profile-circle">
+    <img src="{{ url_for('static', filename='assets/images/dr_alia.jpg') }}"
+         alt="Profile image">
   </div>
-  <script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+
+  <div class="profile-content">
+    <div class="profile-text">
+      <h1>Dr Alia</h1>
+      <h2>BDS, MDS</h2>
+      <h3>Orthodontics</h3>
+    </div>
+  </div>
+
+  <a href="{{url_for('ortho_booking')}}" class="btn btn-primary profile-action">Book Appointment</a>
+</section>
+
+<section class="service-info">
+  <h2>Straighter Teeth, a More Confident Smile</h2>
+  <p>
+    Crooked, crowded, or misaligned teeth affect more than appearance. They can make cleaning
+    harder and lead to gum problems, uneven wear, and bite discomfort. Our orthodontic treatments,
+    including braces and aligners, gently move teeth into their ideal positions over time. After a
+    thorough examination, we create a treatment plan suited to your age, needs, and lifestyle, and
+    we monitor your progress at regular visits. Whether you are a teenager or an adult, it is never
+    too late to achieve a healthier, well-aligned smile.
+  </p>
+</section>
 {% endblock %}
