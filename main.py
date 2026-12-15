@@ -11,8 +11,18 @@ app= Flask(__name__)
 # SQLite database file, stored next to main.py
 DB_PATH = os.path.join(app.root_path, "appointments.db")
 
+# Each service has its own table. The booking forms send the service name,
+# and this dict maps it to the matching table.
+# (Table names can't be passed as "?" parameters in SQL, so we only ever use
+# names from this fixed dict, never text typed by the visitor.)
+SERVICE_TABLES = {
+    "extraction": "ExtractionAppointments",
+    "orthodontics": "OrthodonticsAppointments",
+    "whitening": "WhiteningAppointments",
+}
+
 # Values the booking forms are allowed to send
-VALID_SERVICES = {"extraction", "orthodontics", "whitening"}
+VALID_SERVICES = set(SERVICE_TABLES)
 VALID_DAYS = {"monday", "tuesday", "wednesday", "thursday", "friday"}
 VALID_TIMES = {"9", "10", "11", "12"}
 
@@ -25,21 +35,21 @@ def get_db():
 
 
 def init_db():
-    """Create the Appointments table if it doesn't exist yet."""
+    """Create one appointments table per service if they don't exist yet."""
     with get_db() as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS Appointments (
-                id         INTEGER PRIMARY KEY AUTOINCREMENT,
-                name       TEXT NOT NULL,
-                email      TEXT NOT NULL,
-                service    TEXT NOT NULL,
-                day        TEXT NOT NULL,
-                time       TEXT NOT NULL,
-                created_at TEXT NOT NULL
+        for table in SERVICE_TABLES.values():
+            conn.execute(
+                f"""
+                CREATE TABLE IF NOT EXISTS {table} (
+                    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name       TEXT NOT NULL,
+                    email      TEXT NOT NULL,
+                    day        TEXT NOT NULL,
+                    time       TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+                """
             )
-            """
-        )
 
 
 init_db()
@@ -88,11 +98,14 @@ def submit():
     if service not in VALID_SERVICES or day not in VALID_DAYS or time not in VALID_TIMES:
         abort(400, "Invalid service, day or time.")
 
+    # Pick the table for this service (safe: service was validated above)
+    table = SERVICE_TABLES[service]
+
     with get_db() as conn:
         conn.execute(
-            "INSERT INTO Appointments (name, email, service, day, time, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
-            (name, email, service, day, time, datetime.now(timezone.utc).isoformat()),
+            f"INSERT INTO {table} (name, email, day, time, created_at) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (name, email, day, time, datetime.now(timezone.utc).isoformat()),
         )
 
     return redirect(url_for("home"))
@@ -102,10 +115,7 @@ if __name__=="__main__":
     app.run(debug=True)
 
 
-# TODO: 3. service pages with doctor's info and service info
-# TODO: 4. book appointment button on service page
 # TODO: 5. book button checks google calendar for available hours
 # TODO: 6. available hours rendered in appointment form
-# TODO: 7. submitting form adds appointment in db  (done: see init_db() and /submit)
 # TODO: 8. patient get reminder 30 min before appointment
 # TODO: 9. submission leads to thank you
