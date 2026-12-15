@@ -1,10 +1,10 @@
-
 {% extends "base.html" %}
 {% block content %}
 <div class="container" style="max-width: 500px;">
   <h2>Teeth Whitening Treatment</h2>
-    <h3>Book an appointment for extraction. </h3>
+    <h3>Book an appointment for teeth whitening.</h3>
     <form action="/submit" method="POST">
+      <input type="hidden" name="service" value="whitening">
       
       <!-- Standard Text Input -->
       <div class="mb-3">
@@ -37,7 +37,7 @@
           <option value="9">09:00 AM</option>
           <option value="10">10:00 AM</option>
           <option value="11">11:00 AM</option>
-          <option value="12">12:00 AM</option>
+          <option value="12">12:00 PM</option>
         </select>
       </div>
 
