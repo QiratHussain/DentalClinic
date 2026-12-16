@@ -11,6 +11,8 @@ A website for a dental clinic, built with Flask. It is in early development: the
 ## Tech Stack
 
 - Python 3 and [Flask](https://flask.palletsprojects.com/)
+- [PostgreSQL](https://www.postgresql.org/), accessed with [pg8000](https://github.com/tlocke/pg8000)
+- [python-dotenv](https://github.com/theskumar/python-dotenv) to read the database URL from `.env`
 - Jinja2 templates (installed with Flask)
 - [Bootstrap 5.3](https://getbootstrap.com/), loaded from a CDN
 - Custom CSS in `static/css/styles.css`
@@ -37,13 +39,27 @@ A website for a dental clinic, built with Flask. It is in early development: the
    pip install -r requirements.txt
    ```
 
-4. Run the app:
+4. Set up the database connection. Copy `.env.example` to a new file named `.env` and put your PostgreSQL connection string in it:
+
+   ```bash
+   cp .env.example .env            # Windows: copy .env.example .env
+   ```
+
+   ```
+   DB_URL=postgresql://user:password@host:5432/dbname?sslmode=require
+   ```
+
+   `.env` is ignored by Git, so your password is never committed. Add `?sslmode=require` if your
+   provider needs SSL, and URL-encode special characters in the password (for example `@` becomes `%40`).
+   The app creates its tables on first start.
+
+5. Run the app:
 
    ```bash
    python main.py
    ```
 
-5. Open http://127.0.0.1:5000 in your browser.
+6. Open http://127.0.0.1:5000 in your browser.
 
 The app runs with `debug=True`, which is meant for development only. Turn it off before deploying.
 
@@ -60,10 +76,12 @@ The app runs with `debug=True`, which is meant for development only. Turn it off
 
 ```
 DentalClinic/
-├── main.py                # Flask app and routes
+├── main.py                # Flask app, routes and database code
 ├── requirements.txt       # Python dependencies
+├── .env.example           # Template for your private .env (holds DB_URL)
 ├── static/
 │   ├── css/styles.css     # Custom styles
+│   ├── js/booking.js      # Loads free time slots in the booking forms
 │   └── assets/images/     # Hero, service and doctor images
 └── templates/
     ├── base.html          # Shared layout
@@ -82,7 +100,7 @@ The goal is a complete dental clinic website where patients can learn about serv
 - [ ] "Book Appointment" button on service pages
 - [ ] Check Google Calendar for available time slots
 - [ ] Show available times in the appointment form
-- [ ] Save submitted appointments to a database
+- [x] Save submitted appointments to a database (PostgreSQL, one table per service)
 - [ ] Send patients a reminder 30 minutes before their appointment
 - [ ] Thank-you page after booking
 
