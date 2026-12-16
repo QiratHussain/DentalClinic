@@ -245,5 +245,6 @@ def submit():
 if __name__=="__main__":
     app.run(debug=True)
 
+
 # TODO: 8. patient get reminder 30 min before appointment
 # TODO: 9. submission leads to thank you
